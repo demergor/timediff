@@ -67,25 +67,25 @@ void tpdiff(
   }
 
   const char unit {unit_flag[1]};
-  const auto diff {t - u};
+  const auto diff {std::chrono::abs(t - (u >= t ? u : u + std::chrono::hours {24}))};
 
   switch (unit) {
     case 's': 
-      std::cout << std::abs(std::chrono::duration<double>(diff).count());
+      std::cout << std::chrono::duration<double>(diff).count();
       return;
     case 'm': 
-      std::cout << std::abs(std::chrono::duration<double, std::ratio<60>>(diff).count()); 
+      std::cout << std::chrono::duration<double, std::ratio<60>>(diff).count(); 
       return;
     case 'h': 
-      std::cout << std::abs(std::chrono::duration<double, std::ratio<3600>>(diff).count());
+      std::cout << std::chrono::duration<double, std::ratio<3600>>(diff).count();
       return;
     default: {
       std::cout 
-        << std::abs(std::chrono::duration_cast<std::chrono::hours>(diff).count())
+        << std::chrono::duration_cast<std::chrono::hours>(diff).count()
         << "h "
-        << std::abs(std::chrono::duration_cast<std::chrono::minutes>(diff).count()) % 60
+        << std::chrono::duration_cast<std::chrono::minutes>(diff).count() % 60
         << "m "
-        << std::abs(std::chrono::duration_cast<std::chrono::seconds>(diff).count()) % 60
+        << std::chrono::duration_cast<std::chrono::seconds>(diff).count() % 60
         << "s";
     }
   }
